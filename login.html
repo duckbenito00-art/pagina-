@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login por Código de Barras</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.login {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 0 15px rgba(0,0,0,.1);
+}
+input {
+  width: 100%;
+  font-size: 20px;
+  padding: 10px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="login">
+  <h2>Escanee su código</h2>
+  <input id="barcode" autofocus placeholder="Escanee aquí">
+</div>
+
+<script src="operadores.js"></script>
+<script>
+const input = document.getElementById('barcode');
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const codigo = input.value.trim();
+    input.value = '';
+    if (OPERADORES[codigo]) {
+      localStorage.setItem('operador', JSON.stringify(OPERADORES[codigo]));
+      window.location.href = 'panel.html';
+    } else {
+      alert('Código no válido');
+    }
+  }
+});
+</script>
+</body>
+</html>

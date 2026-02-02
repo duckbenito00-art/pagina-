@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Operador</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Datos del Operador</h2>
+<p><strong>Nombre:</strong> <span id="nombre"></span></p>
+<p><strong>Usuario:</strong> <span id="usuario"></span></p>
+
+<hr>
+
+<h3>Documentos entregados</h3>
+<form id="form-documentos">
+<label><input type="checkbox" value="INE"> INE</label><br>
+<label><input type="checkbox" value="Licencia"> Licencia</label><br>
+<label><input type="checkbox" value="Tarjeta Circulación"> Tarjeta de Circulación</label><br>
+<label><input type="checkbox" value="Otro"> Otro</label><br><br>
+<button type="button" onclick="generarQR()">Generar QR</button>
+</form>
+
+<div id="zona-qr">
+  <h3>QR</h3>
+  <div id="qrcode"></div>
+  <p id="fecha"></p>
+  <button onclick="window.print()">Imprimir QR</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+#zona-qr {
+  margin-top: 20px;
+  text-align: center;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #zona-qr, #zona-qr * {
+    visibility: visible;
+  }
+  #zona-qr {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
